@@ -1,0 +1,37 @@
+<div class="p-4">
+      <h2 class="text-xl mb-2">🛍️ Product Dashboard</h2>
+
+      <label>
+        Category:
+        <select [value]="category()" (change)="onCategoryChange($event)">
+          <option value="all">All</option>
+          <option value="books">Books</option>
+          <option value="electronics">Electronics</option>
+        </select>
+      </label>
+
+      <div class="mt-2">
+        <button
+          [class.bg-blue-500]="view() === 'list'"
+          (click)="setView('list')"
+        >
+          List View
+        </button>
+        <button
+          [class.bg-blue-500]="view() === 'grid'"
+          (click)="setView('grid')"
+        >
+          Grid View
+        </button>
+      </div>
+
+      <hr class="my-4" />
+
+      <div *ngIf="view() === 'list'">
+        <p>📋 Showing products in list format ({{ category() }})</p>
+      </div>
+
+      <div *ngIf="view() === 'grid'">
+        <p>🔲 Showing products in grid format ({{ category() }})</p>
+      </div>
+    </div>

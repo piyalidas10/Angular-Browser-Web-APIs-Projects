@@ -1,0 +1,25 @@
+<div class="w-full max-w-sm p-4 mx-auto bg-white rounded-lg border border-gray-200 shadow-md sm:p-6 md:p-8 dark:bg-gray-800 dark:border-gray-700">
+      <h2 class="text-lg mb-2">🧑‍💼 Edit Profile</h2>
+
+      <form (ngSubmit)="onSubmit()" #form="ngForm">
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="Name">
+            Name:
+          </label>
+          <input name="name" ngModel (input)="onChange()"  placeholder="Name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="Name">
+            Email:
+          </label>
+          <input name="email" ngModel (input)="onChange()"  placeholder="Email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        </div>
+        <div class="flex items-center justify-between">
+          <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+            Save
+          </button>
+        </div>
+      </form>
+
+      <p *ngIf="dirty">⚠️ You have unsaved changes.</p>
+    </div>

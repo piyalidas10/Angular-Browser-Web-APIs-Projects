@@ -1,0 +1,37 @@
+<!--
+🧩 How it works in real time
+
+    - User types into the input box → updateState() called → pushes new URL.
+    - Browser URL changes instantly (?filter=abc&page=1).
+    - User clicks Back → popstate fires → UI reverts to previous state.
+    - All this happens without Angular Router reloads.
+-->
+
+<div class="w-full max-w-sm p-4 mx-auto bg-white rounded-lg border border-gray-200 shadow-md sm:p-6 md:p-8 dark:bg-gray-800 dark:border-gray-700">   
+  <h3>🧭 Real-Time History API Example</h3>
+  <div class="md:flex md:items-center mb-6 mt-5">
+    <div class="md:w-1/3">
+      <label class="block text-gray-500 font-bold md:text-left mb-1 md:mb-0 pr-4" for="inline-full-name">
+        Filter By :
+      </label>
+    </div>
+    <div class="md:w-2/3">
+      <input
+        class="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+        type="text"
+        [value]="filter()"
+        (input)="onFilterChange($event)"
+        placeholder="Filter..."
+        class="border p-1"
+      />
+    </div>
+  </div>
+  <button class="flex-shrink-0 bg-teal-500 hover:bg-teal-700 border-teal-500 hover:border-teal-700 text-sm border-4 text-white py-1 px-2 rounded" type="button" (click)="nextPage()">Next Page</button>
+
+  <label class="block text-gray-700 text-sm font-bold mb-2 mt-5" for="Current Filter">
+    Current Filter: <strong>{{ filter() }}</strong>
+  </label>
+  <label class="block text-gray-700 text-sm font-bold mb-2" for="Current page">
+    Current Page: <strong>{{ page() }}</strong>
+  </label>
+</div>
